@@ -15,9 +15,8 @@ permissions:
 env:
   AWS_REGION: us-east-1
   ECR_REPOSITORY: project6-api
-  ECS_CLUSTER: project6-lab
-  ECS_SERVICE: project6-lab-api
-  IMAGE_TAG: latest
+  EKS_CLUSTER: project6-eks
+  IMAGE_TAG: ${{ github.sha }}
 
 jobs:
   build-scan-deploy:
@@ -51,20 +50,20 @@ jobs:
         with:
           image-ref: ${{ env.IMAGE }}
           format: table
-          exit-code: "1"          # fail the job on HIGH/CRITICAL findings
+          exit-code: "1"
           ignore-unfixed: true
           severity: HIGH,CRITICAL
           vuln-type: os,library
-          # Skip pip's embedded CycloneDX SBOM (Trivy false positives for setuptools/msgpack).
           skip-files: "**/pip/_vendor/bom.cdx.json"
 
       - name: Push image to ECR
         run: docker push "$IMAGE"
 
-      - name: Deploy to ECS (force new deployment)
+      - name: Install kubectl
+        uses: azure/setup-kubectl@v4
+
+      - name: Deploy to EKS
         run: |
-          aws ecs update-service \
-            --cluster "$ECS_CLUSTER" \
-            --service "$ECS_SERVICE" \
-            --force-new-deployment \
-            --region "$AWS_REGION"
+          aws eks update-kubeconfig --name "$EKS_CLUSTER" --region "$AWS_REGION"
+          kubectl set image deployment/project6-api api="$IMAGE" --namespace default
+          kubectl rollout status deployment/project6-api --namespace default --timeout=180s
