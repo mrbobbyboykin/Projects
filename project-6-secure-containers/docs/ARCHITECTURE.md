@@ -238,18 +238,6 @@ You are “done” for a resume/LinkedIn bullet when:
 
 ---
 
-## Resume / LinkedIn notes
-
-**Title ideas:** Secure Container Platform Lab · ECS Fargate API · Docker on AWS  
-
-**Skills to attach later:** Docker, Amazon ECS, Amazon ECR, AWS Fargate, Application Load Balancer, AWS Secrets Manager, IAM, CloudWatch, Terraform, (stretch) GitHub Actions, WAF  
-
-**Draft bullet (after completion):**
-
-> Designed and deployed a containerized API on AWS with Docker, ECR, and ECS Fargate behind an ALB—using Secrets Manager, least-privilege IAM, and CloudWatch logging—and automated image build and deploy with CI, demonstrating production-style container operations.
-
----
-
 ## Safety
 
 - Never commit AWS keys, `terraform.tfvars` with secrets, or real API tokens
