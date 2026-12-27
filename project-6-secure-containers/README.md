@@ -69,10 +69,6 @@ project-6-secure-containers/
 └── terraform/                   ← VPC/ALB/ECS/ECR/IAM/Secrets
 ```
 
-## Resume bullet (draft — update after you finish)
-
-> Built and deployed a containerized API on AWS using Docker, ECR, and ECS Fargate behind an ALB—securing runtime config with Secrets Manager and CloudWatch logging, and automating image build/deploy via CI—demonstrating production-style container operations and cloud security controls.
-
 ## Next step
 
 Open [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and start **Phase 0** (local Docker) this weekend.
